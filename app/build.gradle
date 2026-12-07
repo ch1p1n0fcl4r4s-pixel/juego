@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'mx.mictlan.leyendas'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "mx.mictlan.leyendas"
+        minSdk 21            // Android 5.0 en adelante
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // sin llave propia se firma con la de depuración, para poder instalarlo
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // el HTML ya viene comprimido como asset; que no lo vuelva a tocar
+    androidResources { noCompress 'html' }
+}
